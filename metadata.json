@@ -1,0 +1,11 @@
+{
+  "name": "Remix HealthPulse",
+  "description": "AI health management app with USDA-referenced meal photo calorie tracking, daily nutritional summaries, continuous step and sleep monitoring, and adaptive weight goals.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

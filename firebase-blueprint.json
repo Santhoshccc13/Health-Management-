@@ -1,0 +1,481 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user health profile, biometrics, and daily nutrition/activity/sleep targets.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this profile.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "age": {
+          "type": "number"
+        },
+        "sex": {
+          "type": "string",
+          "enum": ["female", "male", "other"]
+        },
+        "heightCm": {
+          "type": "number"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "targetWeightKg": {
+          "type": "number"
+        },
+        "goalType": {
+          "type": "string",
+          "enum": ["loss", "maintain", "gain"]
+        },
+        "dailyCalorieTarget": {
+          "type": "number"
+        },
+        "dailyProteinTargetG": {
+          "type": "number"
+        },
+        "dailyCarbsTargetG": {
+          "type": "number"
+        },
+        "dailyFatTargetG": {
+          "type": "number"
+        },
+        "dailyStepTarget": {
+          "type": "number"
+        },
+        "dailySleepTargetHours": {
+          "type": "number"
+        },
+        "strideLengthCm": {
+          "type": "number"
+        },
+        "unitSystem": {
+          "type": "string",
+          "enum": ["metric", "imperial"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "age",
+        "sex",
+        "heightCm",
+        "weightKg",
+        "targetWeightKg",
+        "goalType",
+        "dailyCalorieTarget",
+        "dailyProteinTargetG",
+        "dailyCarbsTargetG",
+        "dailyFatTargetG",
+        "dailyStepTarget",
+        "dailySleepTargetHours",
+        "strideLengthCm",
+        "unitSystem",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealEntry": {
+      "title": "Meal Entry",
+      "description": "Logged meal with macro/micronutrient totals and bounded USDA item breakdown.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "snack"]
+        },
+        "source": {
+          "type": "string",
+          "enum": ["photo_ai", "usda_search", "manual"]
+        },
+        "calories": {
+          "type": "number"
+        },
+        "proteinG": {
+          "type": "number"
+        },
+        "carbsG": {
+          "type": "number"
+        },
+        "fatG": {
+          "type": "number"
+        },
+        "fiberG": {
+          "type": "number"
+        },
+        "sugarG": {
+          "type": "number"
+        },
+        "sodiumMg": {
+          "type": "number"
+        },
+        "items": {
+          "type": "array",
+          "description": "Up to 20 USDA-referenced food items in this meal."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "name",
+        "mealType",
+        "source",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "fiberG",
+        "sugarG",
+        "sodiumMg",
+        "items",
+        "createdAt"
+      ]
+    },
+    "DailyActivity": {
+      "title": "Daily Activity",
+      "description": "Daily cumulative step count, distance, active burn, water intake, and hourly steps.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "steps": {
+          "type": "number"
+        },
+        "distanceKm": {
+          "type": "number"
+        },
+        "activeCalories": {
+          "type": "number"
+        },
+        "activeMinutes": {
+          "type": "number"
+        },
+        "waterMl": {
+          "type": "number"
+        },
+        "hourlySteps": {
+          "type": "array",
+          "description": "24-hour bucket array of step counts."
+        },
+        "trackingMode": {
+          "type": "string",
+          "enum": ["sensor", "manual", "hybrid"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "steps",
+        "distanceKm",
+        "activeCalories",
+        "activeMinutes",
+        "waterMl",
+        "hourlySteps",
+        "trackingMode",
+        "updatedAt"
+      ]
+    },
+    "SleepLog": {
+      "title": "Sleep Log",
+      "description": "Continuous background-monitored or manual sleep session record with stage durations.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "startTimeIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "endTimeIso": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "deepMinutes": {
+          "type": "number"
+        },
+        "remMinutes": {
+          "type": "number"
+        },
+        "lightMinutes": {
+          "type": "number"
+        },
+        "awakeMinutes": {
+          "type": "number"
+        },
+        "qualityScore": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["background_monitor", "manual"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "startTimeIso",
+        "endTimeIso",
+        "durationMinutes",
+        "deepMinutes",
+        "remMinutes",
+        "lightMinutes",
+        "awakeMinutes",
+        "qualityScore",
+        "source",
+        "createdAt"
+      ]
+    },
+    "WeightLog": {
+      "title": "Weight Log",
+      "description": "Time-stamped weight measurement used for progress trends and AI goal tuning.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "dateKey", "weightKg", "createdAt"]
+    },
+    "GoalRecommendation": {
+      "title": "Goal Recommendation",
+      "description": "AI-generated weight loss, maintenance, or weight gain recommendation grounded in user metrics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recommendedGoal": {
+          "type": "string",
+          "enum": ["loss", "maintain", "gain"]
+        },
+        "dailyCalorieTarget": {
+          "type": "number"
+        },
+        "proteinG": {
+          "type": "number"
+        },
+        "carbsG": {
+          "type": "number"
+        },
+        "fatG": {
+          "type": "number"
+        },
+        "weeklyRateKg": {
+          "type": "number"
+        },
+        "estimatedBmr": {
+          "type": "number"
+        },
+        "estimatedTdee": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "actions": {
+          "type": "array",
+          "description": "Up to 8 actionable recommendation strings."
+        },
+        "applied": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "recommendedGoal",
+        "dailyCalorieTarget",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "weeklyRateKg",
+        "estimatedBmr",
+        "estimatedTdee",
+        "summary",
+        "actions",
+        "applied",
+        "createdAt"
+      ]
+    },
+    "DailySummary": {
+      "title": "Daily Summary",
+      "description": "AI-generated daily nutritional summary tied to a specific calendar date.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "overview": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Up to 8 nutritional highlights."
+        },
+        "gaps": {
+          "type": "array",
+          "description": "Up to 8 nutritional gaps or areas to balance."
+        },
+        "nextMealSuggestion": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "headline",
+        "overview",
+        "highlights",
+        "gaps",
+        "nextMealSuggestion",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private owner-only health profile and PII document."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "MealEntry" },
+      "description": "User-owned logged meals with USDA nutrition items."
+    },
+    "/users/{userId}/dailyActivity/{dateKey}": {
+      "schema": { "$ref": "DailyActivity" },
+      "description": "User-owned daily steps, distance, active burn, water, and hourly step buckets."
+    },
+    "/users/{userId}/sleepLogs/{sleepId}": {
+      "schema": { "$ref": "SleepLog" },
+      "description": "User-owned continuous sleep session logs."
+    },
+    "/users/{userId}/weightLogs/{logId}": {
+      "schema": { "$ref": "WeightLog" },
+      "description": "User-owned weight progress entries."
+    },
+    "/users/{userId}/goalRecommendations/{recId}": {
+      "schema": { "$ref": "GoalRecommendation" },
+      "description": "User-owned AI weight goal suggestions."
+    },
+    "/users/{userId}/dailySummaries/{dateKey}": {
+      "schema": { "$ref": "DailySummary" },
+      "description": "User-owned AI daily nutritional summaries."
+    }
+  }
+}

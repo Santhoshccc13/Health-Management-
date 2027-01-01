@@ -1,0 +1,14 @@
+import { createRoot } from 'react-dom/client';
+import App from './App.tsx';
+import './index.css';
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+  });
+} else if ('serviceWorker' in navigator && !import.meta.env.PROD) {
+  // Also register in dev preview so offline shell & PWA installability remain active
+  navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+}
+
+createRoot(document.getElementById('root')!).render(<App />);
